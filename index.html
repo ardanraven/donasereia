@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dona Sereia | Artigos Religiosos em Curitiba</title>
+    <meta name="description" content="A maior e mais completa loja de artigos religiosos de Curitiba. Velas, Incensos, Imagens e muito mais. Venha sentir a paz na Dona Sereia.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configurações Tailwind e Estilos Personalizados -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mystic: {
+                            light: '#E3F2FD',  /* Azul Gelo */
+                            accent: '#64B5F6', /* Azul Celeste */
+                            DEFAULT: '#1E88E5', /* Azul Vela */
+                            deep: '#0D47A1',   /* Azul Profundo (Noite) */
+                            gold: '#FFD700',   /* Luz da Chama */
+                            flame: '#FF9800',  /* Coroa da Chama */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    animation: {
+                        'flicker': 'flicker 3s infinite alternate',
+                        'glow': 'glow 4s ease-in-out infinite alternate',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        flicker: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                            '25%': { transform: 'scale(1.02) rotate(1deg)', opacity: '0.9' },
+                            '50%': { transform: 'scale(0.98) rotate(-1deg)', opacity: '0.8' },
+                            '75%': { transform: 'scale(1.02) rotate(1deg)', opacity: '0.95' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px rgba(30, 136, 229, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(30, 136, 229, 0.6), 0 0 10px rgba(255, 215, 0, 0.2)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Globais e Utilitários */
+        body {
+            overflow-x: hidden;
+            background-color: #FAFAFA;
+        }
+        
+        /* Vela CSS Pura */
+        .candle-container {
+            position: relative;
+            width: 120px;
+            height: 300px;
+            margin: 0 auto;
+        }
+        
+        .candle-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 85%;
+            background: linear-gradient(to right, #1565C0, #42A5F5, #1565C0);
+            border-radius: 8px;
+            box-shadow: inset -5px 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .candle-wick {
+            position: absolute;
+            bottom: 85%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 15px;
+            background: #333;
+            border-radius: 2px;
+        }
+        
+        .candle-flame {
+            position: absolute;
+            bottom: 90%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 60px;
+            background: radial-gradient(ellipse at bottom, #FFF 0%, #FFD700 40%, #FF9800 80%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            filter: blur(1px);
+            animation: flicker 0.1s infinite alternate, moveFlame 3s infinite ease-in-out;
+            box-shadow: 0 0 40px 10px rgba(255, 215, 0, 0.3);
+            z-index: 10;
+        }
+
+        .candle-glow {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, rgba(30,136,229,0.05) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse-slow 4s infinite;
+        }
+
+        @keyframes moveFlame {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(0.9, 1.1) rotate(2deg); }
+        }
+
+        /* Classe para elementos escondidos (para animação de scroll) */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Background Sofisticado com Ruído Sutil */
+        .pattern-bg {
+            background-color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 pattern-bg">
+
+    <!-- Navbar Premium -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm border-b border-mystic-light py-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 flex items-center justify-center text-mystic-deep">
+                        <i class="fas fa-menorah text-2xl"></i> <!-- Simbolo mais religioso/altar -->
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold text-mystic-deep tracking-wide block leading-none">Dona Sereia</span>
+                        <span class="text-[10px] text-mystic-DEFAULT tracking-[0.2em] uppercase font-semibold">Artigos Religiosos</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="#inicio" class="text-gray-600 hover:text-mystic-deep text-sm font-semibold tracking-wide transition relative group">
+                        INÍCIO
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-mystic-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#produtos" class="text-gray-600 hover:text-mystic-deep text-sm font-semibold tracking-wide transition relative group">
+                        COLEÇÃO
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-mystic-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#sobre" class="text-gray-600 hover:text-mystic-deep text-sm font-semibold tracking-wide transition relative group">
+                        A LOJA
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-mystic-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="https://wa.me/554131496646" target="_blank" class="bg-mystic-deep text-white px-6 py-2.5 rounded-sm font-bold shadow-lg hover:shadow-mystic-accent/50 hover:bg-mystic-DEFAULT transition-all flex items-center gap-2 text-sm tracking-wide">
+                        <i class="fab fa-whatsapp text-lg"></i> FALE CONOSCO
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-mystic-deep focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#inicio" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-mystic-light/30">Início</a>
+                <a href="#produtos" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-mystic-light/30">Produtos</a>
+                <a href="#sobre" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-mystic-light/30">A Loja</a>
+                <a href="https://wa.me/554131496646" class="block px-3 py-3 rounded-md text-base font-bold text-mystic-deep hover:bg-mystic-light/30">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Mística -->
+    <header id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 bg-gray-900 overflow-hidden">
+        <!-- Background Radial (Efeito de Luz de Vela no Escuro) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-900 via-[#0a1e38] to-gray-900 z-0"></div>
+        <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-mystic-deep/40 via-transparent to-transparent"></div>
+        
+        <!-- Partículas de Luz (Poeira Dourada) -->
+        <div class="absolute top-10 left-10 text-mystic-gold opacity-20 animate-pulse text-xs"><i class="fas fa-star"></i></div>
+        <div class="absolute top-1/3 right-20 text-mystic-gold opacity-20 animate-pulse-slow text-xs"><i class="fas fa-star"></i></div>
+        <div class="absolute bottom-20 left-1/4 text-mystic-gold opacity-10 animate-flicker text-sm"><i class="fas fa-star"></i></div>
+
+        <!-- Conteúdo Principal -->
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Texto (Esquerda) -->
+            <div class="text-center md:text-left reveal-on-scroll">
+                <div class="inline-flex items-center gap-2 border border-mystic-deep/50 bg-mystic-deep/10 px-4 py-2 rounded-full mb-8 backdrop-blur-sm">
+                    <div class="flex text-mystic-gold gap-1 text-xs">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-xs font-bold text-mystic-light tracking-wider uppercase">Loja Oficial 5 Estrelas</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                    Ilumine sua <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-mystic-accent to-mystic-light filter drop-shadow-lg">Espiritualidade</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed font-light">
+                    Um santuário de paz no coração de Curitiba. Encontre velas, incensos e artigos sagrados para fortalecer sua conexão com o divino.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
+                    <a href="#localizacao" class="px-8 py-4 bg-gradient-to-r from-mystic-deep to-mystic-DEFAULT text-white rounded-sm font-bold shadow-[0_0_20px_rgba(30,136,229,0.4)] hover:shadow-[0_0_30px_rgba(30,136,229,0.6)] transition-all hover:-translate-y-1 text-sm tracking-widest uppercase border border-white/10">
+                        Visitar Loja
+                    </a>
+                    
+                    <a href="#produtos" class="px-8 py-4 bg-transparent text-white border border-white/20 rounded-sm font-bold hover:bg-white/5 transition-all flex items-center justify-center gap-2 text-sm tracking-widest uppercase">
+                        Ver Coleção
+                    </a>
+                </div>
+            </div>
+
+            <!-- Vela Mística Animada (Direita) -->
+            <div class="relative hidden md:flex justify-center items-center h-[500px]">
+                <!-- Aura da Vela -->
+                <div class="absolute w-[500px] h-[500px] bg-mystic-deep/10 rounded-full blur-3xl animate-pulse-slow"></div>
+                
+                <!-- Composição da Vela -->
+                <div class="candle-container transform scale-125">
+                    <div class="candle-glow"></div>
+                    <div class="candle-flame"></div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body"></div>
+                </div>
+
+                <!-- Elementos Flutuantes (Simbolizando Fé) -->
+                <div class="absolute top-20 right-20 bg-white/5 backdrop-blur-md p-4 rounded-full border border-white/10 animate-float shadow-lg">
+                    <i class="fas fa-hand-sparkles text-mystic-gold text-xl"></i>
+                </div>
+                <div class="absolute bottom-32 left-10 bg-white/5 backdrop-blur-md p-4 rounded-full border border-white/10 animate-float-delayed shadow-lg">
+                    <i class="fas fa-dove text-mystic-light text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção de Produtos (Grid Elegante) -->
+    <section id="produtos" class="py-24 bg-white relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-mystic-deep/20 to-transparent"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <i class="fas fa-bahai text-mystic-deep text-2xl mb-4 opacity-50"></i>
+                <h2 class="font-serif text-4xl font-bold text-gray-900 mb-4">Artigos Sagrados</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto font-light">
+                    Selecionamos cada item com respeito e propósito, para que sua fé encontre o instrumento perfeito.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Card 1: Velas (Destaque) -->
+                <div class="group cursor-pointer reveal-on-scroll col-span-2 md:col-span-2 bg-gradient-to-br from-mystic-light to-white rounded-xl overflow-hidden border border-mystic-light hover:shadow-xl transition-all duration-500 relative min-h-[250px] flex items-center justify-center">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-50"></div>
+                    <div class="z-10 text-center p-8">
+                        <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg mb-6 group-hover:scale-110 transition-transform duration-500 text-mystic-deep text-4xl">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-800 mb-2">Velas Votivas</h3>
+                        <p class="text-gray-600">A chama que guia. Diversas cores, tamanhos e dias.</p>
+                    </div>
+                    <div class="absolute bottom-0 w-full h-1 bg-gradient-to-r from-mystic-deep to-mystic-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group cursor-pointer reveal-on-scroll hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover:shadow-md text-center h-full flex flex-col items-center justify-center">
+                        <i class="fas fa-spray-can text-3xl text-mystic-deep mb-4"></i>
+                        <h3 class="font-serif font-bold text-gray-800 text-lg">Defumação</h3>
+                        <p class="text-sm text-gray-500 mt-2">Incensos e ervas para purificação do lar.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group cursor-pointer reveal-on-scroll hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover:shadow-md text-center h-full flex flex-col items-center justify-center">
+                        <i class="fas fa-bible text-3xl text-mystic-deep mb-4"></i>
+                        <h3 class="font-serif font-bold text-gray-800 text-lg">Imagens</h3>
+                        <p class="text-sm text-gray-500 mt-2">Gesso e resina com acabamento fino.</p>
+                    </div>
+                </div>
+
+                 <!-- Card 4 -->
+                 <div class="group cursor-pointer reveal-on-scroll hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover:shadow-md text-center h-full flex flex-col items-center justify-center">
+                        <i class="fas fa-gem text-3xl text-mystic-deep mb-4"></i>
+                        <h3 class="font-serif font-bold text-gray-800 text-lg">Cristais</h3>
+                        <p class="text-sm text-gray-500 mt-2">Pedras naturais para energização.</p>
+                    </div>
+                </div>
+
+                 <!-- Card 5 -->
+                 <div class="group cursor-pointer reveal-on-scroll hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm hover:shadow-md text-center h-full flex flex-col items-center justify-center">
+                        <i class="fas fa-wine-glass-alt text-3xl text-mystic-deep mb-4"></i>
+                        <h3 class="font-serif font-bold text-gray-800 text-lg">Altar</h3>
+                        <p class="text-sm text-gray-500 mt-2">Taças, quartinhas e utensílios.</p>
+                    </div>
+                </div>
+
+                <!-- Botão CTA -->
+                <div class="col-span-2 md:col-span-4 text-center mt-12">
+                    <a href="https://wa.me/554131496646" class="inline-block text-mystic-deep border-b border-mystic-deep pb-1 font-bold hover:text-mystic-accent hover:border-mystic-accent transition-colors">
+                        VER CATÁLOGO COMPLETO NO WHATSAPP <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre (Dark Blue & Gold) -->
+    <section id="sobre" class="py-24 bg-mystic-deep text-white relative overflow-hidden">
+        <!-- Detalhes de Background -->
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-20"></div>
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-mystic-deep via-[#082d6b] to-mystic-deep opacity-90"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <i class="fas fa-hands-praying text-4xl text-mystic-gold mb-6 animate-pulse-slow"></i>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-8 text-white">Mais que uma loja, um templo de acolhimento.</h2>
+                <p class="text-xl text-mystic-light/80 mb-12 font-light leading-relaxed">
+                    "Na Dona Sereia, entendemos que quem entra pela nossa porta não busca apenas um produto, busca uma conexão. Por isso, mantemos nosso espaço limpo, organizado e energizado, pronto para receber sua fé, seja ela qual for."
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mt-16 text-center">
+                <div class="p-6 border border-white/10 rounded-lg bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                    <h3 class="text-mystic-gold font-bold text-xl mb-2 font-serif">Respeito Sagrado</h3>
+                    <p class="text-sm text-gray-300">Atendemos Umbanda, Candomblé, Catolicismo e Esoterismo com a mesma reverência.</p>
+                </div>
+                <div class="p-6 border border-white/10 rounded-lg bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                    <h3 class="text-mystic-gold font-bold text-xl mb-2 font-serif">Preço Justo</h3>
+                    <p class="text-sm text-gray-300">Praticamos valores acessíveis porque acreditamos que a fé deve estar ao alcance de todos.</p>
+                </div>
+                <div class="p-6 border border-white/10 rounded-lg bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                    <h3 class="text-mystic-gold font-bold text-xl mb-2 font-serif">Conveniência</h3>
+                    <p class="text-sm text-gray-300">Estacionamento "Pit Stop" ao lado e entregas rápidas para toda Curitiba.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos (Prova Social Limpa) -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="font-serif text-3xl font-bold text-gray-800">A Gratidão de Nossos Clientes</h2>
+                <div class="flex justify-center items-center gap-1 mt-3 text-mystic-DEFAULT text-sm">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-gray-400 ml-2">(4.9 no Google)</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Review Card Clean -->
+                <div class="bg-white p-8 shadow-sm border-t-4 border-mystic-DEFAULT rounded-sm hover:shadow-lg transition-shadow">
+                    <p class="text-gray-600 italic mb-6 font-light leading-relaxed">"Sempre encontro tudo o que preciso. A energia da loja é ótima, muito organizada e o cheirinho de incenso é maravilhoso."</p>
+                    <div class="font-bold text-gray-900 font-serif">- Cliente Google</div>
+                </div>
+
+                <div class="bg-white p-8 shadow-sm border-t-4 border-mystic-DEFAULT rounded-sm hover:shadow-lg transition-shadow">
+                    <p class="text-gray-600 italic mb-6 font-light leading-relaxed">"Atendimento nota 10! As meninas são super atenciosas e entendem muito dos produtos. Recomendo de olhos fechados."</p>
+                    <div class="font-bold text-gray-900 font-serif">- Cliente Google</div>
+                </div>
+
+                <div class="bg-white p-8 shadow-sm border-t-4 border-mystic-DEFAULT rounded-sm hover:shadow-lg transition-shadow">
+                    <p class="text-gray-600 italic mb-6 font-light leading-relaxed">"Melhor preço da região central. Facilitam muito a nossa vida com a variedade de velas e ervas frescas."</p>
+                    <div class="font-bold text-gray-900 font-serif">- Cliente Google</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e Mapa (Estilo Minimalista) -->
+    <section id="localizacao" class="bg-white py-12 border-t border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="bg-gray-100 rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-inner">
+                <div class="md:w-1/2 p-10 md:p-16 flex flex-col justify-center">
+                    <h3 class="font-serif text-3xl font-bold text-gray-800 mb-8">Onde Estamos</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-location-dot text-mystic-deep text-xl mt-1"></i>
+                            <div>
+                                <p class="font-bold text-gray-900">R. Conselheiro Laurindo, 382</p>
+                                <p class="text-gray-600 text-sm">Centro, Curitiba - PR, 80060-100</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="far fa-clock text-mystic-deep text-xl mt-1"></i>
+                            <div>
+                                <p class="font-bold text-gray-900">Segunda a Sexta: 09:00 - 19:00</p>
+                                <p class="text-gray-600 text-sm">Sábado: 09:00 - 13:00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-parking text-mystic-deep text-xl mt-1"></i>
+                            <div>
+                                <p class="font-bold text-gray-900">Estacionamento</p>
+                                <p class="text-gray-600 text-sm">Convenie com o "Pit Stop" ao lado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex gap-3">
+                        <a href="https://goo.gl/maps/HP9MXX" target="_blank" class="bg-gray-900 text-white px-6 py-3 rounded text-sm font-bold hover:bg-gray-800 transition">
+                            ABRIR NO MAPS
+                        </a>
+                        <a href="tel:4131496646" class="border border-gray-300 px-6 py-3 rounded text-sm font-bold hover:bg-white transition text-gray-700">
+                            (41) 3149-6646
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 bg-gray-300 min-h-[300px]">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.868745266938!2d-49.2647!3d-25.4345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce47234854f3f%3A0x663c97805175628b!2sR.%20Conselheiro%20Laurindo%2C%20382%20-%20Centro%2C%20Curitiba%20-%20PR%2C%2080060-100!5e0!3m2!1spt-BR!2sbr!4v1600000000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-white/10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-menorah text-2xl text-mystic-deep"></i>
+                <span class="font-serif text-xl text-white font-bold">Dona Sereia</span>
+            </div>
+            
+            <div class="text-sm">
+                &copy; 2024 Dona Sereia. Todos os direitos reservados.
+            </div>
+
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-mystic-DEFAULT transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-mystic-DEFAULT transition"><i class="fab fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-mystic-DEFAULT transition"><i class="fab fa-whatsapp text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
